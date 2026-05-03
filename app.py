@@ -36,7 +36,6 @@ CORS(app)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 if not GEMINI_API_KEY:
     logger.warning("GEMINI_API_KEY environment variable is not set. Chat features will not work.")
-#GEMINI_API_KEY = "AIzaSyC3EbMmgar-2QMjLqwow65RMMl8IZon2W8"
 
 # In-memory database (for demonstration purposes)
 users_db = {}
