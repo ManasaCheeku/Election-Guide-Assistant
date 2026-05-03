@@ -1,3 +1,4 @@
+
 # Smart Election Assistant 🇮🇳
 
 ![Hackathon Submission](https://img.shields.io/badge/Hackathon-Submission-blue)
@@ -102,3 +103,7 @@ This application is containerized and ready for Google Cloud Run deployment.
 
 ---
 *Built to empower Democracy. Let me know if you need further help!*
+=======
+# Election-Guide-Assistant
+A smart election assistant that enhances voter awareness and ensures data integrity by combining guided learning with anomaly detection in voter registration.
+>>>>>>> 096ee85e7c5faf4a39a40f949f94f9cf18b0f7f5
