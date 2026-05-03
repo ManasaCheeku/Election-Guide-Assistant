@@ -1,10 +1,21 @@
 import os
 import random
 import logging
+import re
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
-from google import genai
-import re
+import google.generativeai as genai
+
+# Initialize Flask app FIRST
+app = Flask(__name__, static_folder="static", template_folder=".")
+CORS(app)
+
+# Logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Configure Gemini (ONLY from env)
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
 
 def is_valid_email(email):
     return re.match(r"[^@]+@[^@]+\.[^@]+", email)
@@ -25,7 +36,7 @@ CORS(app)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 if not GEMINI_API_KEY:
     logger.warning("GEMINI_API_KEY environment variable is not set. Chat features will not work.")
-client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+#GEMINI_API_KEY = "AIzaSyC3EbMmgar-2QMjLqwow65RMMl8IZon2W8"
 
 # In-memory database (for demonstration purposes)
 users_db = {}
@@ -35,6 +46,7 @@ otp_store = {}
 # Frontend Routes
 # ==========================================
 
+
 @app.route("/")
 def home():
     """Serves the main frontend application."""
@@ -43,7 +55,6 @@ def home():
 # ==========================================
 # Voter Registration API
 # ==========================================
-
 @app.route("/register", methods=["POST"])
 def register():
     try:
@@ -168,11 +179,8 @@ Text:
 {text}
 """
 
-        response = client.models.generate_content(
-            model="gemini-1.5-flash",
-            contents=translate_prompt
-        )
-
+        model = genai.GenerativeModel("gemini-1.5-flash")
+        response = model.generate_content(translate_prompt)
         translated = response.text.strip() if response.text else text
 
         # fallback safety
@@ -270,10 +278,8 @@ End the response with an equivalent of:
 (in the same language)
 """
 
-        response = client.models.generate_content(
-            model="gemini-1.5-flash",
-            contents=prompt
-        )
+        model = genai.GenerativeModel("gemini-1.5-flash")
+        response = model.generate_content(prompt)
 
         base_text = response.text if response.text else "Please ask about voting process."
 
@@ -301,7 +307,10 @@ def secure_headers(response):
 # Server Execution
 # ==========================================
 
-if __name__ == "__main__":
+"""if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8080))
     # Note: host="0.0.0.0" allows external connections (e.g. for Cloud Run)
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port, debug=True)"""
+if __name__ == "__main__":
+        port = int(os.environ.get("PORT", 8080))
+        app.run(host="0.0.0.0", port=port)

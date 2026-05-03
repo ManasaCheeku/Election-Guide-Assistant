@@ -133,11 +133,13 @@
             transition: width 0.3s ease;
         }
 
-        nav a:hover:not(.btn-primary), nav a.active:not(.btn-primary) {
+        nav a:hover:not(.btn-primary),
+        nav a.active:not(.btn-primary) {
             color: var(--text-main);
         }
 
-        nav a:hover:not(.btn-primary)::after, nav a.active:not(.btn-primary)::after {
+        nav a:hover:not(.btn-primary)::after,
+        nav a.active:not(.btn-primary)::after {
             width: 100%;
         }
 
@@ -662,19 +664,25 @@
                     process for 1.4 billion citizens. By leveraging **Gemini 1.5 Flash AI**, we provide instant support
                     for:</p>
                 <div class="flash-cards">
-                    <div class="flash-card" onclick="askAssistant('How do I register as a new voter using Form 6?')" style="cursor: pointer;">
+                    <div class="flash-card" onclick="askAssistant('How do I register as a new voter using Form 6?')"
+                        style="cursor: pointer;">
                         <i class="fa-solid fa-id-card"></i>
                         <p>New Voter Registration (Form 6)</p>
                     </div>
-                    <div class="flash-card" onclick="askAssistant('What are the NRI voting procedures and how to fill Form 6A?')" style="cursor: pointer;">
+                    <div class="flash-card"
+                        onclick="askAssistant('What are the NRI voting procedures and how to fill Form 6A?')"
+                        style="cursor: pointer;">
                         <i class="fa-solid fa-plane-departure"></i>
                         <p>NRI Voting Procedures (Form 6A)</p>
                     </div>
-                    <div class="flash-card" onclick="askAssistant('How can I find my polling station and booth?')" style="cursor: pointer;">
+                    <div class="flash-card" onclick="askAssistant('How can I find my polling station and booth?')"
+                        style="cursor: pointer;">
                         <i class="fa-solid fa-map-location-dot"></i>
                         <p>Finding Polling Stations & Booths</p>
                     </div>
-                    <div class="flash-card" onclick="askAssistant('What documents are required for voter verification and identification?')" style="cursor: pointer;">
+                    <div class="flash-card"
+                        onclick="askAssistant('What documents are required for voter verification and identification?')"
+                        style="cursor: pointer;">
                         <i class="fa-solid fa-file-shield"></i>
                         <p>Document Verification & Identification</p>
                     </div>
@@ -745,7 +753,8 @@
                     </div>
                     <div class="form-group">
                         <label>Upload Identity Document (PDF/Image)</label>
-                        <input type="file" required accept=".pdf,.jpg,.jpeg,.png" style="padding: 7px; background: transparent;">
+                        <input type="file" required accept=".pdf,.jpg,.jpeg,.png"
+                            style="padding: 7px; background: transparent;">
                     </div>
 
                     <div class="form-group">
@@ -781,29 +790,36 @@
         <div class="container">
             <div class="card" style="max-width: 500px; margin: 0 auto;">
                 <h2 style="text-align: center; color: var(--primary); margin-bottom: 10px;">Citizen Login</h2>
-                <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem;">Access your voter dashboard securely.</p>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem;">Access
+                    your voter dashboard securely.</p>
 
                 <form id="loginForm">
                     <div class="form-group" id="loginEmailGroup">
                         <label>Email ID or Phone Number</label>
                         <input type="text" id="loginId" required placeholder="Enter email or 10-digit mobile">
                     </div>
-                    
+
                     <div class="form-group" id="loginOtpGroup" style="display: none;">
                         <label>Enter OTP</label>
                         <input type="text" id="loginOtp" placeholder="4-digit OTP" pattern="[0-9]{4}">
                     </div>
 
-                    <button type="button" id="sendOtpBtn" class="btn btn-primary" onclick="handleSendOtp()" style="width: 100%; justify-content: center; padding: 15px;">Send OTP</button>
-                    <button type="submit" id="verifyOtpBtn" class="btn btn-primary" style="display:none; width: 100%; justify-content: center; padding: 15px;">Verify & Login</button>
+                    <button type="button" id="sendOtpBtn" class="btn btn-primary" onclick="handleSendOtp()"
+                        style="width: 100%; justify-content: center; padding: 15px;">Send OTP</button>
+                    <button type="submit" id="verifyOtpBtn" class="btn btn-primary"
+                        style="display:none; width: 100%; justify-content: center; padding: 15px;">Verify &
+                        Login</button>
                 </form>
 
                 <div id="loginSuccess" style="display:none; text-align: center; padding: 20px;">
                     <i class="fa-solid fa-circle-check" style="color: var(--primary); font-size: 4rem;"></i>
                     <h2 style="margin-top: 20px;">Login Successful!</h2>
                     <p style="color: var(--text-muted); margin: 15px 0;">Welcome back. Your dashboard is ready.</p>
-                    <button class="btn btn-primary" onclick="downloadVoterCard()" style="margin-top: 15px; width: 100%; justify-content: center;"><i class="fa-solid fa-download"></i> Download Voter ID</button>
-                    <button class="btn btn-outline" onclick="showView('home-view')" style="margin-top: 15px;">Back to Home</button>
+                    <button class="btn btn-primary" onclick="downloadVoterCard()"
+                        style="margin-top: 15px; width: 100%; justify-content: center;"><i
+                            class="fa-solid fa-download"></i> Download Voter ID</button>
+                    <button class="btn btn-outline" onclick="showView('home-view')" style="margin-top: 15px;">Back to
+                        Home</button>
                 </div>
             </div>
         </div>
@@ -847,7 +863,7 @@
     <script>
         // --- CONFIGURATION ---
         // Use empty string for relative paths (works locally and on Cloud Run)
-        const BASE_URL = "";
+        const BASE_URL = "https://election-assistant-1066523908526.asia-south1.run.app/";
 
         // --- 1. PROACTIVE LANDING LOGIC ---
         window.onload = () => {
@@ -861,7 +877,7 @@
         function showView(viewId, clickedElement) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active-view'));
             document.getElementById(viewId).classList.add('active-view');
-            
+
             // Remove active class from all nav links
             document.querySelectorAll('#mainNav a').forEach(link => {
                 link.classList.remove('active');
@@ -872,7 +888,7 @@
                 clickedElement.classList.add('active');
             } else {
                 // If not triggered by a nav link, try to find the corresponding nav link
-                const matchingLink = Array.from(document.querySelectorAll('#mainNav a')).find(link => 
+                const matchingLink = Array.from(document.querySelectorAll('#mainNav a')).find(link =>
                     link.getAttribute('onclick') && link.getAttribute('onclick').includes(viewId)
                 );
                 if (matchingLink) {
@@ -905,9 +921,9 @@
 
             const phone = document.getElementById('regPhone').value;
             const email = document.getElementById('regEmail').value;
-            
+
             // Basic validation
-            if(phone.length !== 10 || isNaN(phone)) {
+            if (phone.length !== 10 || isNaN(phone)) {
                 alert("Please enter a valid 10-digit phone number.");
                 return;
             }
@@ -999,7 +1015,7 @@
             if (widget.style.display !== 'flex') {
                 toggleChat();
             }
-            
+
             document.getElementById('chatInput').value = promptText;
             handleChat();
         }
@@ -1063,19 +1079,19 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: loginId }) // Sending as email for backend compatibility
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (response.ok) {
                     otpSent = true;
                     // Show OTP field and Verify button
                     document.getElementById('loginEmailGroup').style.display = 'none';
                     document.getElementById('sendOtpBtn').style.display = 'none';
-                    
+
                     document.getElementById('loginOtpGroup').style.display = 'block';
                     document.getElementById('verifyOtpBtn').style.display = 'flex';
                     document.getElementById('loginOtp').required = true;
-                    
+
                     const otpMsg = `OTP sent! For hackathon demo, your OTP is: ${data.mock_otp}`;
                     alert(otpMsg);
                     speakText(otpMsg);
@@ -1114,9 +1130,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: currentLoginId, otp: otp })
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (response.ok) {
                     document.getElementById('loginForm').style.display = 'none';
                     document.getElementById('loginSuccess').style.display = 'block';
@@ -1142,7 +1158,7 @@
         // --- 6. DYNAMIC LANGUAGE CHANGE GREETING ---
         document.getElementById('userLang').addEventListener('change', async (e) => {
             const lang = e.target.value;
-            
+
             const chatBtn = document.querySelector('.chat-input-area .btn-primary');
             chatBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
             chatBtn.disabled = true;
@@ -1151,9 +1167,9 @@
                 const res = await fetch(`${BASE_URL}/chat`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        message: "Say 'Hello, I am ready to help you now!' in " + lang, 
-                        language: lang 
+                    body: JSON.stringify({
+                        message: "Say 'Hello, I am ready to help you now!' in " + lang,
+                        language: lang
                     })
                 });
                 if (!res.ok) throw new Error("API Error");
